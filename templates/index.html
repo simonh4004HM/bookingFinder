@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- HTML code here -->
+  <h1>Booking Finder (dates and px) </h1>
+
+  <form action='find' method='post' class = 'pure-form'>
+    <h4> Booking date (eg 2025-03-03):
+       <input type="text" name='bookingDate' placeholder='...' size=8>
+    </h4>
+    <h4> Departure date (eg 2026-03-31):
+       <input type="text" name='deptDate' placeholder='...' size=8>
+    </h4>
+    <h4> Lead passenger lastname (eg smith):
+       <input type="text" name='leadName' placeholder='...' size=8>
+    </h4>
+    
+    <input class = 'pure-button' type="submit" value='Search' id='button1'>
+   </form>
+<p></p>
+
+</div>
+
+   <h1>Booking Finder (supRef) </h1>
+
+   <form action='findSupRef' method='post' class = 'pure-form'>
+      <h4> supRef (eg UQWLPH):
+         <input type="text" name='supRef' placeholder='...' size=20>
+      </h4>
+      <h4> Tradecode (either Q8820 or Q4938):
+         <input type="text" name='tradeCode' placeholder='...' size=8>
+      </h4>
+      <h4> Lead passenger name (as per payment request eg PEERTHUMSANJEEV):
+         <input type="text" name='leadName' placeholder='...' size=20>
+      </h4>
+      <h4> Supplier name (eg Faremine) :
+         <input type="text" name='supplierName' placeholder='...' size=20>
+      </h4>
+      <h4> Count rows (just use 35 if this makes no sense):
+         <input type="number" name='resCount' placeholder='...' size=2>
+      </h4>
+          
+         <input class = 'pure-button' type="submit" value='SearchSupRef' id='button2'>
+   </form>
+   <p></p>
+
+   </div>
+
+         
+</body>
+</html>
+{% endblock %}> 
