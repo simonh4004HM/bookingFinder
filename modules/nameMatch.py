@@ -17,7 +17,7 @@ def nameMatch(inputName, names):
   cnt = 0
   for name in names:
     if inputName.lower() in name.lower():
-      tmpDict = {"name":name,"originalPsn":cnt}
+      tmpDict = {"leadName":name,"originalPsn":cnt}
       matches.append(tmpDict)
     cnt += 1
   # matches = [name for name in names if inputName.lower() in name.lower()]
@@ -32,11 +32,11 @@ def nameMatch(inputName, names):
     surnames.append(surname)
 
   # 2B - run fuzzy match of inputName with each member of surnames
-  fuzzyMatches = []; cnt = 0
+  fuzzyMatches = []; cnt = 0; maxValuePsn = 0
   for possName in surnames:
     # print(f"possName:{possName}")
     score = fuzz.partial_ratio(inputName.lower(), possName.lower())
-    tmpDict = {"name":names[cnt],"score":score}
+    tmpDict = {"leadName":names[cnt],"score":score}
     fuzzyMatches.append(tmpDict)
     if cnt == 0:
       maxValuePsn = 0; maxValue = score

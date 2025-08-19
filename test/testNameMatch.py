@@ -3,7 +3,7 @@ import pdb
 import time
 from modules.nameMatch import nameMatch
 
-# run from shell using python -m unittest test/testLogger.py
+# run from shell using python -m unittest test/testNameMatch.py
 print("running testNameMatch.py")
 
 testCase = 0; testPass = 0; testCaseNumber = 0;
@@ -34,10 +34,10 @@ if testCaseExecute[testCaseNumber] :
 
   names = ['Morrison.DEREK.Mr', 'TOZER.Philip.Mr', 'Smythsonian.Fred', 'PRENTICE.ANNA.Mrs', 'Smythe.Andrew', 'White. space.Ms']
   result = nameMatch("Morris", names)
-  # print (f"result:{result}")
+  print (f"result:{result}")
   # breakpoint()
   
-  if len(result['subStringMatches']) == 1 and result['subStringMatches'][0]['name'] == 'Morrison.DEREK.Mr' and result['subStringMatches'][0]['listPsn'] == 0:
+  if len(result['subStringMatches']) == 1 and result['subStringMatches'][0]['leadName'] == 'Morrison.DEREK.Mr' and result['subStringMatches'][0]['originalPsn'] == 0:
     res = "pass"; localTestPass += 1;
   print(f"Test {testCaseNumber}: exact substring nameMatch ==> {res} \n")
 
@@ -54,7 +54,7 @@ if testCaseExecute[testCaseNumber] :
   # breakpoint()
 
 namesPsn = result['fuzzyMatchesMaxPsn']
-name = result['fuzzyMatches'][namesPsn]['name']
+name = result['fuzzyMatches'][namesPsn]['leadName']
 score = result['fuzzyMatches'][namesPsn]['score']
 if len(result['subStringMatches']) == 0 and namesPsn == 2 and name == 'Smythsonian.Fred' and score == 80.0:
   res = "pass"; localTestPass += 1;
@@ -69,12 +69,12 @@ if testCaseExecute[testCaseNumber] :
 
   names = ['Morrison.DEREK.Mr', 'TOZER.Philip.Mr', 'Smythsonian.Fred', 'PRENTICE.ANNA.Mrs', 'Smythe.Andrew', 'White. space.Ms']
   result = nameMatch("white", names)
-  #print (f"result:{result}")
+  print (f"result:{result}")
   # breakpoint()
 
-if len(result['subStringMatches']) == 1 and result['subStringMatches'][0]['name'] == 'White. space.Ms' and result['subStringMatches'][0]['listPsn'] == 5:
+if len(result['subStringMatches']) == 1 and result['subStringMatches'][0]['leadName'] == 'White. space.Ms' and result['subStringMatches'][0]['originalPsn'] == 5:
   res = "pass"; localTestPass += 1;
-print(f"Test {testCaseNumber}: exact match on last element of list res.name:{result['subStringMatches'][0]['name']} ==> {res} \n")
+print(f"Test {testCaseNumber}: exact match on last element of list res.name:{result['subStringMatches'][0]['leadName']} ==> {res} \n")
 
 if localTestPass == 1: testPass += 1;
 
